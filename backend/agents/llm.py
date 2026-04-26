@@ -1,19 +1,14 @@
-"""
-LLM factory for creating Gemini instances.
-"""
-
+import os
 from crewai import LLM
 
 
-def create_gemini_llm() -> LLM:
-    """Create a rate-limit-aware Gemini LLM via LiteLLM.
-
-    is_litellm=True forces CrewAI to use LiteLLM which has built-in
-    429 retry with exponential backoff — critical for Gemini free tier (5 RPM).
+def create_groq_llm() -> LLM:
+    """
+    Create Groq LLM instance using CrewAI-compatible format.
     """
     return LLM(
-        model="gemini/gemini-2.0-flash",
-        is_litellm=True,
-        max_retries=10,
+        model="groq/llama-3.1-8b-instant",
+        temperature=0.7,
         timeout=300,
+        api_key=os.getenv("GROQ_API_KEY"),
     )

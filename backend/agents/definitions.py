@@ -6,7 +6,7 @@ are now pure API services and no longer need AI.
 
 from crewai import Agent
 from typing import List
-from backend.agents.llm import create_gemini_llm
+from backend.agents.llm import create_groq_llm
 
 
 def create_travel_manager(tools: List = None) -> Agent:
@@ -29,8 +29,8 @@ def create_travel_manager(tools: List = None) -> Agent:
             "and fill in reasonable defaults for missing information. You think about the "
             "traveler's experience holistically and anticipate needs they haven't mentioned."
         ),
-        tools=tools or [],
-        llm=create_gemini_llm(),
+        tools=[],
+        llm=create_groq_llm(),
         verbose=True,
         allow_delegation=False,
         max_iter=10,
@@ -55,8 +55,8 @@ def create_travel_knowledge_agent(tools: List = None) -> Agent:
             "tips for hundreds of countries. You provide accurate, well-researched information "
             "that helps travelers prepare properly and avoid cultural faux pas."
         ),
-        tools=tools or [],
-        llm=create_gemini_llm(),
+        tools=[],
+        llm=create_groq_llm(),
         verbose=True,
         allow_delegation=False,
     )
@@ -86,8 +86,8 @@ def create_itinerary_compiler(tools: List = None) -> Agent:
             "throughout the trip. You include all practical details: addresses, prices, "
             "booking links, and insider tips."
         ),
-        tools=tools or [],
-        llm=create_gemini_llm(),
+        tools=[],
+        llm=create_groq_llm(),
         verbose=True,
         allow_delegation=False,
     )
