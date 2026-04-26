@@ -205,3 +205,20 @@ Delete `data/chroma_db/` and run again.
 ## License
 
 MIT License — see [LICENSE](LICENSE) for details.
+
+---
+
+## My Contributions
+
+- Modified and customized the project for academic use
+- Integrated additional AI APIs (Grok / Gemini / SERP)
+- Improved UI and user interaction
+- Implemented personalized travel planning features
+
+## Credits
+
+This project is based on an open-source project originally developed by Kunal Bhujbal.
+
+Modifications and enhancements have been made by me as part of my academic project.
+
+Original repository: https://github.com/kbhujbal/Multi-Agent-AI-Travel-Advisor
